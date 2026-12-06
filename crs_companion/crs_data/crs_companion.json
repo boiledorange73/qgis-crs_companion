@@ -1011,6 +1011,31 @@
             "en": "Universal Transverse Mercator based on JGD2011 (Zone 55).\n\nCovered Areas:\n\n  Eastern Hokkaido",
             "ja": "JGD2011 を基にした UTM (Universal Transverse Mercator) ゾーン 55 です。\n\n該当地域（概要）:\n  北海道東部"
         }
+    },
+
+    "ESRI:102016": {
+        "image": "esri_102016.png",
+        "name": {
+            "en": "North Pole Azimuthal Equidstant",
+            "ja": "北極点 正距方位図法"
+        },
+        "description": {
+            "en": "An azimuthal equidistant projection centered on the North Pole based on WGS84.\n\nCovered Areas:\n\n  The northern hemisphere",
+            "ja": "WGS84 に基づく、北極点を中心とした正距方位図法です。\n\n該当地域（概要）:\n  北半球"
+        }
+    },
+
+    "ESRI:102019": {
+        "image": "esri_102016.png",
+        "name": {
+            "en": "South Pole Azimuthal Equidstant",
+            "ja": "南極点 正距方位図法"
+        },
+        "description": {
+            "en": "An azimuthal equidistant projection centered on the South Pole based on WGS84.\n\nCovered Areas:\n\n  The southern hemisphere",
+            "ja": "WGS84 に基づく、南極点を中心とした正距方位図法です。\n\n該当地域（概要）:\n  南半球"
+        }
     }
+
   }
 }
