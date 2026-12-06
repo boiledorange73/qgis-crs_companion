@@ -211,7 +211,7 @@ class CrsCompanionDock(QDockWidget):
         QgsMessageLog.logMessage(
             message,
             "CRS Companion",
-            Qgis.Warning,
+            Qgis.MessageLevel.Warning,
         )
 
     def refresh(self):
