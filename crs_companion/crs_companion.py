@@ -54,12 +54,7 @@ class CrsCompanionPlugin:
         self.dock.refresh()
 
     def unload(self):
-        if self.dock:
-            try:
-                QgsProject.instance().crsChanged.disconnect(self.dock.refresh)
-            except Exception:
-                pass
-
+        dock = None
         if self.action:
             menu_text = self.tr("CRS Companion")
             self.iface.removePluginMenu(menu_text, self.action)
@@ -67,6 +62,7 @@ class CrsCompanionPlugin:
             self.action = None
 
         if self.dock:
+            dock = self.dock # evacuates
             self.iface.removeDockWidget(self.dock)
             self.dock.deleteLater()
             self.dock = None
@@ -74,6 +70,9 @@ class CrsCompanionPlugin:
         if self.translator:
             QCoreApplication.removeTranslator(self.translator)
             self.translator = None
+
+        if dock:
+            QgsProject.instance().crsChanged.disconnect(dock.refresh)
 
     def toggle_dock(self):
         if not self.dock:
