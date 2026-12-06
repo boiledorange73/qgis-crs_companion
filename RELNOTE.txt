@@ -1,0 +1,7 @@
+Ver 0.2.0: Dec 6, 2026
+* Supports ESRI:102016 and ESRI:102019
+* Some styles chaged.
+* Image size changed (to 512px).
+
+Ver 0.1.0: May 20, 2026
+* First commit.
