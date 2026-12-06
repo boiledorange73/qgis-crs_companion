@@ -20,6 +20,8 @@ class CompanionImageLabel(QLabel):
       Image width follows the dock width;
       height is controlled only by the handle.
     """
+    # 2026-12-06 Added: considering border.
+    BORDER_WIDTH = 4
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -34,6 +36,11 @@ class CompanionImageLabel(QLabel):
         self.setMinimumHeight(80)
         self.setFixedHeight(self._image_height)
         self.setCursor(Qt.CursorShape.ArrowCursor)
+        # 2026-12-06 Added: background RGBA and border added.
+        self.setStyleSheet(
+          "background-color: rgba(255, 255, 255, 0.6);"
+          f"border: solid {self.BORDER_WIDTH} rgba(255,255,255, 0.6);"
+        )
 
     def set_image_height(self, height):
         self._image_height = max(80, min(600, int(height)))
@@ -55,8 +62,11 @@ class CompanionImageLabel(QLabel):
         if not self._pixmap_original or self._pixmap_original.isNull():
             self.clear()
             return
-
-        target_size = QSize(max(1, self.width()), self._image_height)
+        # 2026-12-06 Modified: considering border.
+        target_size = QSize(
+          max(1, self.width()-2*self.BORDER_WIDTH),
+          self._image_height-2*self.BORDER_WIDTH
+        )
         scaled = self._pixmap_original.scaled(
             target_size,
             Qt.AspectRatioMode.KeepAspectRatio,
@@ -125,6 +135,13 @@ class ImageResizeHandle(QFrame):
 
 
 class CrsCompanionDock(QDockWidget):
+    TEXT_STYLE = """
+        background-color: palette(base);
+        color: palette(text);
+        border: none;
+        padding: 8px;
+    """
+    #
     def __init__(self, iface, plugin_dir, config):
         super().__init__()
         self.iface = iface
@@ -142,18 +159,26 @@ class CrsCompanionDock(QDockWidget):
         self.code_label = QLabel()
         self.name_label = QLabel()
         self.description_text = QTextEdit()
-
         self.description_text.setReadOnly(True)
         self.description_text.setAcceptRichText(False)
         self.description_text.setSizePolicy(
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Expanding,
         )
-
+        # code_label style
+        self.code_label.setStyleSheet(self.TEXT_STYLE)
         self.code_label.setTextInteractionFlags(
             Qt.TextInteractionFlag.TextSelectableByMouse
         )
+        self.code_label.setWordWrap(True)
+        # name_label style
+        self.name_label.setStyleSheet(self.TEXT_STYLE)
+        self.name_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+        )
         self.name_label.setWordWrap(True)
+        #
+        self.description_text.setStyleSheet(self.TEXT_STYLE)
         #
         self._setup_texts()
         self._setup_layout()
@@ -163,16 +188,22 @@ class CrsCompanionDock(QDockWidget):
 
     def _setup_layout(self):
         container = QWidget()
+        # layout
         layout = QVBoxLayout(container)
         layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(8)
-
         layout.addWidget(self.image_label)
         layout.addWidget(self.resize_handle)
-        layout.addWidget(self.code_label)
-        layout.addWidget(self.name_label)
-        layout.addWidget(self.description_text, 1)
-
+        # layout/text_layout
+        text_layout = QVBoxLayout()
+        text_layout.setContentsMargins(0, 0, 0, 0)
+        text_layout.setSpacing(0)
+        text_layout.addWidget(self.code_label)
+        text_layout.addWidget(self.name_label)
+        text_layout.addWidget(self.description_text, 1)
+        # layout/text_layout added
+        layout.addLayout(text_layout, 1)
+        # layout added
         container.setLayout(layout)
         self.setWidget(container)
 
