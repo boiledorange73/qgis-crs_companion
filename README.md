@@ -52,14 +52,15 @@ Compile `.ts` files to `.qm` with Qt Linguist tools in your QGIS/Qt environment 
 2. Create a ZIP file from the `crs_companion` folder. The ZIP file must contain `metadata.txt` at the top level.
     ```text
        crs_companion.zip
-       ├── metadata.txt
-       ├── __init__.py
-       ├── crs_companion.py
-       ├── crs_companion_config.py
-       ├── crs_companion_dock.py
-       ├── crs_data/
-       ├── i18n/
-       └── images/
+       └── crs_companion/
+             ├── metadata.txt
+             ├── __init__.py
+             ├── crs_companion.py
+             ├── crs_companion_config.py
+             ├── crs_companion_dock.py
+             ├── crs_data/
+             ├── i18n/
+             └── images/
     ```
 3. Open QGIS.
 4. Open Plugins → Manage and Install Plugins....
